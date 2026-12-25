@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>過去問テスト採点 モック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 見本ではWebフォントを使う。社内のオフライン環境では、フォントをアプリに同梱して配信する（無い場合は OS の日本語フォントで表示） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="過去問テスト採点"><span class="brand-mark">○×</span><span class="brand-name">過去問テスト採点</span></a>
+    <button type="button" class="chip demo-tag" data-tip="見本データです。受講者は架空、問題は IPA の過去問ではないオリジナル（試験区分・年度は仮の値）。">見本</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="#home" data-for="home results sheet">テスト</a>
+      <a href="#scan" data-for="scan" class="m-only">取込</a>
+      <a href="#analysis" data-for="analysis">分析</a>
+      <a href="#data" data-for="data">名簿・問題</a>
+    </nav>
+    <div class="top-act" id="top-act">
+      <a class="btn small line" href="#create" data-for="create">＋ <span><span class="d-only">テストを</span>作成</span></a>
+      <a class="btn small line d-only" href="#scan" data-for="scan">スキャンを取り込む</a>
+    </div>
+  </div>
+</header>
+<main class="main" id="view" tabindex="-1">
+  <p class="loading">読み込み中…</p>
+</main>
+
+<!-- 印刷プレビュー -->
+<dialog id="preview" class="preview" aria-labelledby="pv-title">
+  <div class="dhead">
+    <div><strong id="pv-title">印刷プレビュー</strong><span id="pv-sub" class="sub"></span></div>
+    <div class="acts">
+      <span id="pv-ctrl" class="acts"></span>
+      <button class="btn primary" id="pv-print" type="button">印刷する</button>
+      <button class="btn" id="pv-close" type="button">閉じる</button>
+    </div>
+  </div>
+  <p class="dnote" id="pv-note"></p>
+  <div class="pv-pages" id="pv-pages"></div>
+</dialog>
+
+<!-- 確認画面（CSV の取込など） -->
+<dialog id="modal" class="modal" aria-labelledby="md-title"><div id="md-body"></div></dialog>
+
+<!-- 右から出る詳細パネル（名簿の編集など） -->
+<dialog id="side" class="drawer" aria-labelledby="sd-title"><div id="sd-body"></div></dialog>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

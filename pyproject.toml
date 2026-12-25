@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "past-exam-trainer"
+version = "0.1.0"
+description = "新入社員向け 過去問テスト採点（研修担当者向け Windows アプリ）"
+requires-python = ">=3.11"
+dependencies = [
+  "pywebview>=5",          # 画面（Windows は WebView2）
+  "SQLAlchemy>=2.0",
+  "alembic>=1.13",         # DB の更新（起動時に自動・更新前にバックアップ）
+  "watchdog>=4",           # 監視フォルダ
+  "reportlab>=4",          # 冊子・解答用紙・採点済み答案の PDF
+  "pypdf>=4",              # IPA の PDF の切り出し・重ね合わせ
+  "cryptography>=3.1",     # 制限付き（AES）の IPA の PDF を pypdf で開く
+  "pypdfium2>=4",          # PDF を画像に（取込）
+  "opencv-python-headless>=4.8",
+  "numpy>=1.26",
+  "Pillow>=10",
+  "zxing-cpp>=2.2",        # QR の読取
+  "onnxruntime>=1.17",     # 手書きの解答欄の読取モデル（CPU）
+  "anthropic>=2",          # 二次判定（Claude の画像入力。使うかは設定で決める・既定は使わない）
+  "keyring>=24",           # 二次判定の API キーを Windows の資格情報マネージャーに保存
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+train = ["torch>=2.2", "onnx>=1.15"]   # 読取モデルの学習（tools/handwriting）。アプリには入れない
+build = ["pyinstaller>=6"]
+
+[project.scripts]
+examapp = "examapp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["examapp*", "examcore*"]
+
+[tool.setuptools.package-data]
+examapp = ["ui/*", "data/*.json", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py", "assets/fonts/*", "models/*.onnx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["src", "tools"]
+markers = [
+  "slow: 見本の PDF を画像にするなど、数秒以上かかるテスト（-m 'not slow' で外せる）",
+]
