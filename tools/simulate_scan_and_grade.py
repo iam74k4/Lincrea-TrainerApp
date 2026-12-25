@@ -37,15 +37,17 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+from jpfonts import MONO
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "samples" / "data"
 OUT = ROOT / "samples" / "output"
 SCAN = OUT / "scan"
 RECT = SCAN / "rectified"
 
-FONT_PATH = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
+FONT_PATH, FONT_INDEX = MONO
 FONT = "IPAGothic"
-pdfmetrics.registerFont(TTFont(FONT, FONT_PATH))
+pdfmetrics.registerFont(TTFont(FONT, FONT_PATH, subfontIndex=FONT_INDEX))
 
 CATS = ["ストラテジ", "マネジメント", "テクノロジ"]
 # 3 分野の色（dataviz の既定カテゴリ色の 1〜3 番。全組合せで色覚多様性の検証済み）

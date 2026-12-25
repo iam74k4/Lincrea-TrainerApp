@@ -38,15 +38,17 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from jpfonts import MONO, PROP
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "samples" / "data"
 OUT = ROOT / "samples" / "output"
 
 FONT = "IPAGothic"
-pdfmetrics.registerFont(TTFont(FONT, "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"))
+pdfmetrics.registerFont(TTFont(FONT, MONO[0], subfontIndex=MONO[1]))
 # 問題冊子の本文はプロポーショナルのゴシック体で組む（等幅だと英数字の間が空いて読みにくい）
 BOOK_FONT = "IPAPGothic"
-pdfmetrics.registerFont(TTFont(BOOK_FONT, "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf"))
+pdfmetrics.registerFont(TTFont(BOOK_FONT, PROP[0], subfontIndex=PROP[1]))
 
 PAGE_W, PAGE_H = A4  # 210 x 297 mm
 GRAY = colors.HexColor("#555555")

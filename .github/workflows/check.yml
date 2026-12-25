@@ -1,0 +1,63 @@
+# プルリクエストのたびに、Python のテストと画面テストを Windows で動かす。
+# アプリは Windows で使うので、フォント・パス・ファイルのロックなどの違いをここで見つける。
+# 画面の外枠（WebView2）での起動と、配布物（PyInstaller・Inno Setup）はここでは確かめない
+name: チェック
+
+on:
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # ランナーは英語の Windows なので、日本語を出力しても止まらないようにする（ファイルの読み書きの文字コードは変えない）
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  python:
+    name: Python のテスト
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # train（PyTorch・onnx）は、読取モデルの学習から書き出しまでのテストに使う
+      - run: python -m pip install -e ".[dev,train]"
+
+      - run: python -m pytest -rs
+
+  e2e:
+    name: 画面テスト
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: python -m pip install -e .
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+
+      - run: npm run test:e2e
+        env:
+          PYTHON: python

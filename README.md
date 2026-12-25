@@ -155,6 +155,8 @@ npm install && npx playwright install chromium   # 初回のみ
 npm run test:e2e                   # 画面テスト（本番のアプリとモック。主な操作・体系の切り替え・画面幅 360〜1440px）
 ```
 
+プルリクエストを出すと、GitHub Actions（`.github/workflows/check.yml`）が Windows で両方を動かす。
+
 | テスト | 確かめること |
 |---|---|
 | `tests/python/test_answers.py` ほか `test_grading`・`test_allocation`・`test_selection`・`test_analytics` | コアの関数。要件 §7.2.2 の例（50 問・混合 6:4・現行 → IP 11・6・13、FE 4・3・13）、年度の偏りがないこと、同一問題グループを 1 回のテストで重複させないこと など |
