@@ -14,6 +14,7 @@ dependencies = [
   "watchdog>=4",           # 監視フォルダ
   "reportlab>=4",          # 冊子・解答用紙・採点済み答案の PDF
   "pypdf>=4",              # IPA の PDF の切り出し・重ね合わせ
+  "cryptography>=3.1",     # 制限付き（AES）の IPA の PDF を pypdf で開く
   "pypdfium2>=4",          # PDF を画像に（取込）
   "opencv-python-headless>=4.8",
   "numpy>=1.26",
