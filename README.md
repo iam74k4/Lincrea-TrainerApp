@@ -1,4 +1,4 @@
-# LincreaNewEmployeeApp
+# Lincrea-TrainerApp
 
 新入社員向けの IT パスポート／基本情報技術者試験の過去問テストを、紙で実施して OCR で採点する Windows アプリ（研修担当者 1 名で使う。スタンドアロン）。
 

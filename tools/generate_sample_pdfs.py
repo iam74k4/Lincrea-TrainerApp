@@ -154,7 +154,7 @@ def build_booklet(test: dict, path: Path) -> None:
     doc = SimpleDocTemplate(
         str(path), pagesize=A4,
         leftMargin=25 * mm, rightMargin=25 * mm, topMargin=20 * mm, bottomMargin=18 * mm,
-        title=f"{ts['title']} 問題冊子", author="LincreaNewEmployeeApp",
+        title=f"{ts['title']} 問題冊子", author="Lincrea-TrainerApp",
     )
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 
@@ -342,7 +342,7 @@ def draw_answer_sheet(c: canvas.Canvas, ts: dict, trainee: dict, n_questions: in
 def build_answer_sheets(ts: dict, trainees: list[dict], n_questions: int, labels: dict, path: Path, layout_path: Path) -> None:
     c = canvas.Canvas(str(path), pagesize=A4)
     c.setTitle(f"{ts['title']} 解答用紙")
-    c.setAuthor("LincreaNewEmployeeApp")
+    c.setAuthor("Lincrea-TrainerApp")
     layouts = []
     for tr in trainees:
         layouts.append(draw_answer_sheet(c, ts, tr, n_questions, labels))
