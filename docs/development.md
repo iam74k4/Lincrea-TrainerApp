@@ -30,7 +30,7 @@ python -m examapp --home ./demo --dev --port 8765         # 開発用: ブラウ
 版の決まり（全リポジトリ共通。`scripts/version.sh` が守り、このリポジトリの設定は `scripts/version.conf`）:
 
 - 版は `X.Y.Z`。配るときだけ上げ、`pyproject.toml`・`src/examapp/__init__.py`・`packaging/installer.iss` をそろえる（`scripts/version.sh files` で確かめる）
-- 配るときは、`main` の先頭に同じ番号のタグ `vX.Y.Z` を打ってから（`scripts/version.sh check` で確かめ、`scripts/version.sh tag` で打つ）、そのコミットで配布物を作る。番号は連番で、打ち直さない。Windows では Git Bash で動かす
+- 配るときは、`develop` を `main` へマージする（Create a merge commit）。`auto-release.yml` が同じ番号のタグ `vX.Y.Z` を打つので、そのコミットで配布物を作る。番号は連番で、打ち直さない。`develop` を通さずに `main` へ入れた直しは、`scripts/version.sh tag` で打つ（Windows では Git Bash で動かす）
 - 作る前に `scripts/version.sh at-tag` で、いまのコミットがその版のタグかを確かめる。配ったら、版を次に上げておく
 
 過去問の取込（名簿・問題 →「過去問を更新」または「PDF を取り込む」）:
