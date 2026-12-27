@@ -37,6 +37,12 @@ python -m examapp --home ./demo --dev --port 8765         # 開発用: ブラウ
 
 配布物は Windows で作る: `pip install ".[build]"` → `pyinstaller packaging/examapp.spec` → `iscc packaging/installer.iss`（Inno Setup）。日本語フォントは Windows の標準フォントを使う（`src/examapp/assets/fonts/ipaexg.ttf` を置くとそちらを優先）。
 
+版の決まり（全リポジトリ共通。`scripts/version.sh` が守り、このリポジトリの設定は `scripts/version.conf`）:
+
+- 版は `X.Y.Z`。配るときだけ上げ、`pyproject.toml`・`src/examapp/__init__.py`・`packaging/installer.iss` をそろえる（`scripts/version.sh files` で確かめる）
+- 配るときは、`main` の先頭に同じ番号のタグ `vX.Y.Z` を打ってから（`scripts/version.sh check` で確かめ、`scripts/version.sh tag` で打つ）、そのコミットで配布物を作る。番号は連番で、打ち直さない。Windows では Git Bash で動かす
+- 作る前に `scripts/version.sh at-tag` で、いまのコミットがその版のタグかを確かめる。配ったら、版を次に上げておく
+
 過去問の取込（名簿・問題 →「過去問を更新」または「PDF を取り込む」）:
 
 - IPA のページ（`src/examapp/data/ipa_sources.json`）を見て、まだ取り込んでいない回を示し、ダウンロードから取込までを続けて行う。つながらない場合は、IPA の PDF（問題冊子と解答例。ファイル名は IPA のまま）を選んで取り込む
