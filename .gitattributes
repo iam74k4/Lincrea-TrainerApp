@@ -1,0 +1,3 @@
+# Windows で取り出しても、Git Bash で動くように LF のままにする
+*.sh text eol=lf
+scripts/version.conf text eol=lf
